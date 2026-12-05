@@ -92,10 +92,6 @@ Results may change with newer AMRFinderPlus database releases, so record the dat
 
 If you use this analysis, cite the underlying tools and databases: NCBI Datasets, QUAST (Gurevich et al., 2013), AMRFinderPlus (Feldgarden et al., 2019), and CheckM (Parks et al., 2015). The full reference list is in `report/E_coli_AMR_Report.md`.
 
-## License
-
-Add a license before publishing (for example, MIT or CC BY 4.0 for the text and figures). Check the terms of the source NCBI data before redistribution.
-
 ## Author
 
 Ayush Kumar Kapsime, BVSc & AH Scholar, Faculty of Veterinary and Animal Sciences, Banaras Hindu University.
