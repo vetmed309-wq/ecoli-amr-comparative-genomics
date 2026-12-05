@@ -32,8 +32,8 @@ Full metadata, including BioProject, BioSample, CheckM values, and access dates,
 - **Metadata and selection:** NCBI Datasets v2, with inclusion and exclusion criteria applied (see `report/`).
 - **Assembly quality:** QUAST v5.3.0 (Galaxy wrapper `5.3.0+galaxy3`), individual mode, no reference.
 - **AMR detection:** NCBI AMRFinderPlus v4.2.7 (Galaxy wrapper `4.2.7+galaxy0`), database `2026-05-15.1`, with `--organism Escherichia`, `--ident_min -1`, `--coverage_min 0.5`, `--translation_table 11`, and `--plus` disabled.
-- **Curation:** keep `Type == AMR`, classify acquired genes and point mutations by `Subtype`, flag partial hits, keep distinct duplicate copies in the curated table, and collapse to one call per gene per isolate in the presence/absence matrix.
-- **Figures:** Python 3.13.18, pandas 2.2.3, matplotlib 3.11.2.
+- **Curation (`scripts/curate_amr.py`):** keep `Type == AMR`, classify acquired genes and point mutations by `Subtype`, flag partial hits, keep distinct duplicate copies in the curated table, and collapse to one call per gene per isolate in the presence/absence matrix.
+- **Figures (`scripts/make_figures.py`):** Python 3.13.18, pandas 2.2.3, matplotlib 3.11.2.
 
 Galaxy history used for the analysis: `bbd44e69cb8906b56552474e763542db` (UseGalaxy.org).
 
@@ -50,10 +50,15 @@ Galaxy history used for the analysis: `bbd44e69cb8906b56552474e763542db` (UseGal
 ## Repository Layout
 
 ```text
-Ecoli-AMR-Genome-Analysis/
+ecoli-amr-comparative-genomics/
 ├── README.md
+├── LICENSE
+├── requirements.txt
 ├── metadata/
 │   └── metadata_genomes.csv
+├── scripts/
+│   ├── curate_amr.py
+│   └── make_figures.py
 ├── results/
 │   ├── quast/quast_summary.csv
 │   ├── amr_curated.csv
@@ -74,9 +79,13 @@ Ecoli-AMR-Genome-Analysis/
 
 1. Download the 10 genomic FASTA files from NCBI using the accessions in `metadata/metadata_genomes.csv`. Rename them `EC01.fasta` to `EC10.fasta`.
 2. Run QUAST on the 10 assemblies (Galaxy or local install), in individual mode without a reference.
-3. Run AMRFinderPlus v4.2.7 on each nucleotide FASTA with the settings listed above, using database `2026-05-15.1`. Keep the raw TSV outputs unchanged.
-4. Recreate the curated table and matrix from the raw TSV files. Apply the curation rules in the Workflow section.
-5. Regenerate the figures from the presence/absence matrix and the per-genome counts.
+3. Run AMRFinderPlus v4.2.7 on each nucleotide FASTA with the settings listed above, using database `2026-05-15.1`. Keep the raw TSV outputs unchanged in `amr_analysis/raw_tool_outputs/`.
+4. Reproduce all curated CSVs, matrices, and 300 DPI figures from the raw TSV outputs locally:
+   ```bash
+   pip install -r requirements.txt
+   python scripts/curate_amr.py
+   python scripts/make_figures.py
+   ```
 
 Results may change with newer AMRFinderPlus database releases, so record the database version when you rerun the analysis.
 
