@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "Comparative genomic analysis of antimicrobial resistance-associated genes in Escherichia coli assemblies from companion animals and poultry"
+authors:
+  - family-names: "Kapsime"
+    given-names: "Ayush Kumar"
+    affiliation: "Faculty of Veterinary and Animal Sciences, Banaras Hindu University"
+    orcid: "https://orcid.org/0009-0006-9892-515X"
+license: MIT
+repository-code: "https://github.com/vetmed309-wq/ecoli-amr-comparative-genomics"
+version: "v1.0.0"
+date-released: "2026-12-06"
