@@ -1,4 +1,5 @@
 # Ecoli-AMR-Genome-Analysis
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24876568.svg)](https://doi.org/10.5281/zenodo.24876568)
 
 Comparative screening of acquired antimicrobial resistance (AMR) genes and chromosomal point mutations in 10 public *Escherichia coli* genome assemblies from companion animals (dogs and cats) and poultry (chickens).
 
