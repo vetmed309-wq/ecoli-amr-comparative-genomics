@@ -1,0 +1,11 @@
+Sample_ID,Group,Host,Sample_type,Raw_acquired_hits,Unique_acquired_genes,Partial_hits_excluded,Point_mutations
+EC01,Companion,dog,clinical,8,8,0,7
+EC02,Companion,dog,carriage,13,12,0,4
+EC03,Companion,dog,carriage,14,14,1,1
+EC04,Companion,cat,clinical,21,19,1,6
+EC05,Companion,cat,clinical,9,9,0,7
+EC06,Poultry,chicken,clinical,5,5,0,2
+EC07,Poultry,chicken,carriage,18,14,0,4
+EC08,Poultry,chicken,carriage,17,17,0,5
+EC09,Poultry,chicken,carriage,8,8,0,2
+EC10,Poultry,chicken,carriage,13,13,0,2
